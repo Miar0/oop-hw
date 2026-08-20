@@ -8,97 +8,128 @@ Concepts: super(), method overriding, IS-A relationship, class attributes,
 class Vehicle:
     total_vehicles = 0  # class attribute — shared across ALL Vehicle instances and subclasses
 
-    def __init__(self, make, model, year):
+    @staticmethod
+    def _validate_str(name: str, val: object) -> str:
+        if not isinstance(val, str):
+            raise TypeError(f"{name} must be a string")
+        return val
+
+    @staticmethod
+    def _validate_int(name: str, val: object) -> int:
+        if not isinstance(val, int):
+            raise TypeError(f"{name} must be a integer")
+        return val
+
+    def __init__(self, make: str, model: str, year: int) -> None:
         """
         Store make, model, year as instance attributes.
         Also increment the class attribute total_vehicles by 1.
         """
-        pass  # YOUR CODE HERE
+        self._validate_str("Make", make)
+        self._validate_str("Model", model)
+        self._validate_int("Year", year)
 
-    def get_info(self):
+        self.make: str = make
+        self.model: str = model
+        self.year: int = year
+
+        Vehicle.total_vehicles += 1
+
+    def get_info(self) -> str:
         """Return a string in the format: "2020 Toyota Camry"  (year make model)"""
-        pass  # YOUR CODE HERE
+        return f"{self.year} {self.make} {self.model}"
 
-    def fuel_type(self):
+    def fuel_type(self) -> str:
         """Return the string "unknown"."""
-        pass  # YOUR CODE HERE
+        return "unknown"
 
-    def start(self):
+    def start(self) -> str:
         """Return the string "Vehicle starting..."."""
-        pass  # YOUR CODE HERE
+        return "Vehicle starting..."
 
     @classmethod
-    def get_total(cls):
+    def get_total(cls) -> int:
         """Return the current value of total_vehicles."""
-        pass  # YOUR CODE HERE
+        return cls.total_vehicles
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return the same string as get_info()."""
-        pass  # YOUR CODE HERE
+        return self.get_info()
 
 
 class Car(Vehicle):
-    def __init__(self, make, model, year, num_doors=4):
+    def __init__(self, make: str, model: str, year: int, num_doors: int = 4) -> None:
         """
         Call super().__init__() to reuse Vehicle's init (stores make/model/year
         and increments total_vehicles).
         Then store num_doors as an instance attribute.
         """
-        pass  # YOUR CODE HERE
+        super().__init__(make, model, year)
+        self._validate_int("Number of doors", num_doors)
 
-    def fuel_type(self):
+        self.num_doors: int = num_doors
+
+    def fuel_type(self) -> str:
         """Override: return "gasoline"."""
-        pass  # YOUR CODE HERE
+        return "gasoline"
 
-    def start(self):
+    def start(self) -> str:
         """Override: return "Car engine roaring!"."""
-        pass  # YOUR CODE HERE
+        return "Car engine roaring!"
 
-    def honk(self):
+    def honk(self) -> str:
         """Return "Beep beep!"."""
-        pass  # YOUR CODE HERE
+        return "Beep beep!"
 
 
 class ElectricCar(Car):
-    def __init__(self, make, model, year, battery_capacity, num_doors=4):
+    def __init__(self, make: str, model: str, year: int, battery_capacity: int, num_doors: int = 4) -> None:
         """
         Call super().__init__() to reuse Car's init.
         Then store battery_capacity as an instance attribute (int, in kWh).
         """
-        pass  # YOUR CODE HERE
+        super().__init__(make, model, year, num_doors)
+        self._validate_int("Battery capacity", battery_capacity)
 
-    def fuel_type(self):
+        self.battery_capacity: int = battery_capacity
+
+
+    def fuel_type(self) -> str:
         """Override: return "electric"."""
-        pass  # YOUR CODE HERE
+        return "electric"
 
-    def start(self):
+    def start(self) -> str:
         """Override: return "Electric motor humming silently..."."""
-        pass  # YOUR CODE HERE
+        return "Electric motor humming silently..."
 
-    def charge_status(self):
+    def charge_status(self) -> str:
         """Return a string in the format: "Battery: 75kWh"."""
-        pass  # YOUR CODE HERE
+        return f"Battery: {self.battery_capacity}kWh"
 
 
 class Bicycle(Vehicle):
-    def __init__(self, make, model, year, num_gears):
+    def __init__(self, make: str, model: str, year: int, num_gears: int) -> None:
         """
         Call super().__init__() to reuse Vehicle's init.
         Then store num_gears as an instance attribute.
         """
-        pass  # YOUR CODE HERE
+        super().__init__(make, model, year)
+        self._validate_int("Number of gears", num_gears)
 
-    def fuel_type(self):
+        self.num_gears: int = num_gears
+
+
+    def fuel_type(self) -> str:
         """Override: return "human-powered"."""
-        pass  # YOUR CODE HERE
+        return "human-powered"
 
-    def start(self):
+    def start(self) -> str:
         """Override: return "Pedaling away!"."""
-        pass  # YOUR CODE HERE
+        return "Pedaling away!"
 
-    def get_info(self):
+    def get_info(self) -> str:
         """
         Override: return a string in the format:
             "2022 Trek Bicycle (21 gears)"
         """
-        pass  # YOUR CODE HERE
+        return f"{self.year} {self.make} Bicycle ({self.num_gears} gears)"
