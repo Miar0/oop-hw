@@ -3,7 +3,7 @@ Task 3 — Polymorphism
 Concepts: method overriding, duck typing, unified interface,
           no isinstance branching, __str__
 """
-
+from __future__ import annotations
 
 class Notification:
     @staticmethod

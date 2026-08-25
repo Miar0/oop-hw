@@ -4,6 +4,7 @@ Concepts: ABC, @abstractmethod, enforced contracts, @property,
           combined with encapsulation and polymorphism
 """
 
+from __future__ import annotations
 from abc import ABC, abstractmethod
 
 
