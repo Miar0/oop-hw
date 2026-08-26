@@ -3,88 +3,112 @@ Task 3 — Polymorphism
 Concepts: method overriding, duck typing, unified interface,
           no isinstance branching, __str__
 """
-
+from __future__ import annotations
 
 class Notification:
-    def __init__(self, recipient, message):
-        """Store recipient and message as instance attributes."""
-        pass  # YOUR CODE HERE
+    @staticmethod
+    def _validate_str(name: str, val: object) -> str:
+        if not isinstance(val, str):
+            raise TypeError(f"{name} must be a string")
+        return val
 
-    def send(self):
+    def __init__(self, recipient: str, message: str) -> None:
+        """Store recipient and message as instance attributes."""
+        self._validate_str("Recipient", recipient)
+        self._validate_str("Message", message)
+
+        self.recipient: str = recipient
+        self.message: str = message
+
+    def send(self) -> str:
         """
         Base implementation — subclasses MUST override this.
         Raise NotImplementedError("Subclasses must implement send()")
         """
-        pass  # YOUR CODE HERE
+        raise NotImplementedError("Subclasses must implement send()")
 
-    def get_preview(self):
+    def get_preview(self) -> str:
         """
         Return a preview of the message:
           - If len(message) <= 20 → return the full message
           - If len(message) >  20 → return the first 20 characters + "..."
         Example: "This is a very long ..."
         """
-        pass  # YOUR CODE HERE
+        length_message: int = len(self.message)
 
-    def __str__(self):
+        if length_message <= 20:
+            return self.message
+        else:
+            return self.message[:20] + "..."
+
+    def __str__(self) -> str:
         """Return "Notification to {recipient}"."""
-        pass  # YOUR CODE HERE
+        return f"Notification to {self.recipient}"
 
 
 class EmailNotification(Notification):
-    def __init__(self, recipient, message, subject):
+    def __init__(self, recipient: str, message: str, subject: str) -> None:
         """
         Call super().__init__() to store recipient and message.
         Then store subject as an instance attribute.
         """
-        pass  # YOUR CODE HERE
+        super().__init__(recipient, message)
+        self._validate_str("Subject", subject)
 
-    def send(self):
+        self.subject: str = subject
+
+    def send(self) -> str:
         """
         Return a string in the format:
             "Email to {recipient}: [{subject}] {message}"
         """
-        pass  # YOUR CODE HERE
+        return f"Email to {self.recipient}: [{self.subject}] {self.message}"
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return "EmailNotification to {recipient} (subject: {subject})"."""
-        pass  # YOUR CODE HERE
+        return f"EmailNotification to {self.recipient} (subject: {self.subject})"
 
 
 class SMSNotification(Notification):
-    def send(self):
+    def send(self) -> str:
         """
         If len(message) > 160 → raise ValueError("SMS too long")
         Otherwise return: "SMS to {recipient}: {message}"
         """
-        pass  # YOUR CODE HERE
+        if len(self.message) > 160:
+            raise ValueError("SMS too long")
 
-    def __str__(self):
+        return f"SMS to {self.recipient}: {self.message}"
+
+    def __str__(self) -> str:
         """Return "SMSNotification to {recipient}"."""
-        pass  # YOUR CODE HERE
+        return f"SMSNotification to {self.recipient}"
 
 
 class PushNotification(Notification):
-    def __init__(self, recipient, message, app_name):
+    def __init__(self, recipient: str, message: str, app_name: str) -> None:
         """
         Call super().__init__() to store recipient and message.
         Then store app_name as an instance attribute.
         """
-        pass  # YOUR CODE HERE
+        super().__init__(recipient, message)
+        self._validate_str("App name", app_name)
 
-    def send(self):
+        self.app_name = app_name
+
+    def send(self) -> str:
         """
         Return a string in the format:
             "[{app_name}] Push to {recipient}: {message}"
         """
-        pass  # YOUR CODE HERE
+        return f"[{self.app_name}] Push to {self.recipient}: {self.message}"
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return "PushNotification from {app_name} to {recipient}"."""
-        pass  # YOUR CODE HERE
+        return f"PushNotification from {self.app_name} to {self.recipient}"
 
 
-def send_all(notifications):
+def send_all(notifications: list[Notification]) -> list[str]:
     """
     Accept a list of any objects that have a .send() method.
     Call .send() on each object and return a list of all results.
@@ -94,4 +118,4 @@ def send_all(notifications):
     Example:
         send_all([sms, email, push]) → ["SMS to ...", "Email to ...", "[App] Push to ..."]
     """
-    pass  # YOUR CODE HERE
+    return [i.send() for i in notifications]
